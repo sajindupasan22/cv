@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAJINDU PASAN ARAVINDA - CV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- PDF generation libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --bg-1: #eef4ff;
+            --bg-2: #f8efff;
+            --card: #ffffff;
+            --ink: #1f2a44;
+            --muted: #5e6a85;
+            --accent: #2f80ed;
+            --accent-2: #7b61ff;
+            --border: #dbe4ff;
+            --shadow: 0 10px 30px rgba(31, 42, 68, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            color: var(--ink);
+            background: radial-gradient(circle at 20% 20%, #ffffff 0%, var(--bg-1) 35%, var(--bg-2) 100%);
+            transition: background 0.35s ease, color 0.35s ease;
+        }
+
+        h1, h2, h3 {
+            color: var(--ink);
+            margin-top: 0;
+            letter-spacing: 0.2px;
+        }
+
+        .toolbar {
+            max-width: 900px;
+            margin: 0 auto 14px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .download-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .download-links button,
+        .toolbar .tiny {
+            border: 1px solid transparent;
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            box-shadow: 0 8px 20px rgba(47, 128, 237, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        .download-links button:hover,
+        .toolbar .tiny:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(47, 128, 237, 0.35);
+        }
+
+        .download-links button:active,
+        .toolbar .tiny:active {
+            transform: translateY(0);
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 34px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(6px);
+            transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+        }
+
+        #creative-cv {
+            background-image: linear-gradient(150deg, rgba(255, 255, 255, 0.96), rgba(242, 247, 255, 0.96));
+        }
+
+        .cv-header {
+            text-align: center;
+            margin-bottom: 28px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #e6ecff;
+        }
+
+        .profile-photo {
+            width: 128px;
+            height: 128px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            border: 4px solid #fff;
+            box-shadow: 0 10px 24px rgba(47, 128, 237, 0.3);
+        }
+
+        .cv-header .subtitle {
+            font-size: 1.07rem;
+            color: var(--muted);
+            margin-top: -6px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .cv-header .contact {
+            font-size: 0.9rem;
+            color: #6f7a96;
+            margin-top: 8px;
+        }
+
+        .cv-header a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .cv-header a:hover {
+            text-decoration: underline;
+        }
+
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+        }
+
+        .sidebar,
+        .main-content {
+            background: var(--card);
+            border: 1px solid #eaf0ff;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .sidebar {
+            box-shadow: inset 0 1px 0 #fff;
+        }
+
+        .sidebar h2,
+        .main-content h2 {
+            font-size: 1.02rem;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ecf1ff;
+        }
+
+        .sidebar ul,
+        .main-content ul {
+            padding-left: 18px;
+            margin: 0 0 12px;
+        }
+
+        .main-content li {
+            margin-bottom: 6px;
+            color: #44506b;
+            font-size: 0.95rem;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            word-spacing: normal;
+        }
+
+        .sidebar li {
+            margin-bottom: 6px;
+            color: #44506b;
+            font-size: 0.95rem;
+            text-align: left;
+            hyphens: none;
+        }
+
+        .main-content p,
+        .sidebar p {
+            color: #4e5a77;
+            margin-top: 0;
+            font-size: 0.95rem;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            word-spacing: normal;
+        }
+
+        .main-content h3 {
+            font-size: 0.98rem;
+            margin-top: 18px;
+            margin-bottom: 2px;
+            color: #2c3f63;
+        }
+
+        mark {
+            background: #ffe48b;
+            border-radius: 4px;
+            padding: 0 2px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                margin: 12px;
+            }
+
+            .container {
+                padding: 18px;
+                border-radius: 14px;
+            }
+
+            .cv-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toolbar {
+                justify-content: center;
+            }
+        }
+
+        body.dark {
+            --card: #1c2536;
+            --ink: #ecf2ff;
+            --muted: #b9c7e8;
+            --border: #33476b;
+            background: radial-gradient(circle at 20% 20%, #1a2232 0%, #121a28 50%, #0d131f 100%);
+            color: var(--ink);
+        }
+
+        body.dark .container {
+            background: rgba(18, 27, 42, 0.86);
+            border-color: var(--border);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        body.dark .cv-header h1 {
+            color: #1f2a44;
+        }
+
+        body.dark .cv-header {
+            border-bottom-color: #2d3f60;
+        }
+
+        body.dark .main-content p,
+        body.dark .sidebar p,
+        body.dark .sidebar li,
+        body.dark .main-content li {
+            color: #c7d4f2;
+        }
+
+        body.dark .sidebar,
+        body.dark .main-content {
+            border-color: #2f4267;
+            background: rgba(28, 37, 54, 0.9);
+        }
+
+        body.dark .cv-header a {
+            color: #8fc2ff;
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 12mm;
+            }
+
+            html,
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .toolbar {
+                display: none;
+            }
+
+            .cv-grid {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <div class="download-links">
+            <button onclick="downloadWord()">Word</button>
+            <button onclick="downloadPDF()">PDF</button>
+            <button id="theme-toggle" class="tiny">Toggle Theme</button>
+        </div>
+    </div>
+    <div class="container" id="creative-cv">
+        <header class="cv-header">
+            <img src="pp.jpeg" alt="Photo" class="profile-photo" />
+            <h1>SAJINDU PASAN ARAVINDA</h1>
+            <p class="subtitle">Quality Assurance Manager | Food Safety &amp; Quality Systems Leader | ISO &amp; Compliance Specialist</p>
+            <p class="contact">
+              Matara, Sri Lanka | Open to International Relocation<br/>
+              +94 71 7679886 | <a href="mailto:sajindupasan.22@gmail.com">sajindupasan.22@gmail.com</a> | 
+              <a href="https://www.linkedin.com/in/sajindu-pasan-857487254" target="_blank">LinkedIn</a>
+            </p>
+        </header>
+
+
+        <div class="cv-grid">
+            <aside class="sidebar">
+                <h2>Core Competencies</h2>
+                <ul>
+                    <li>Quality Management Systems (QMS)</li>
+                    <li>Food Safety Leadership &amp; Compliance</li>
+                    <li>ISO 22000 | FSSC 22000 | BRCGS | HACCP | GMP</li>
+                    <li>CAPA &amp; Root Cause Analysis</li>
+                    <li>Internal / External Audit Leadership</li>
+                    <li>Supplier Quality Management</li>
+                    <li>Regulatory &amp; Export Compliance</li>
+                    <li>Continuous Improvement (CI)</li>
+                    <li>Risk Assessment &amp; Food Defense</li>
+                    <li>Microbiology &amp; Laboratory Management</li>
+                    <li>Operational Excellence</li>
+                    <li>Cross-Functional Leadership</li>
+                </ul>
+
+                <h2>Certifications</h2>
+                <ul>
+                    <li>BRCGS Global Standard for Food Safety Issue 9 — Lead Auditor</li>
+                    <li>FSSC 22000 Internal Auditor (V5.1 &amp; V6)</li>
+                    <li>Highfield Level 4 HACCP for Management</li>
+                    <li>ISO 45001 &amp; ISO 14001 Awareness Training</li>
+                    <li>Food Regulatory Affairs Certification</li>
+                    <li>HPLC/UHPLC Operation — Shimadzu Asia Pacific</li>
+                    <li>Diploma in Psychology &amp; Counselling</li>
+                    <li>Certificate in Human Resource Management (CIPM)</li>
+                </ul>
+
+                <h2>Languages</h2>
+                <ul>
+                    <li>English</li>
+                    <li>Sinhala</li>
+                    <li>Tamil</li>
+                </ul>
+            </aside>
+            <section class="main-content" id="content">
+                <h2>Professional Profile</h2>
+                <p>Results-driven Quality Assurance Manager with 8+ years of leadership experience in food manufacturing, microbiology laboratories, regulatory compliance, and quality systems implementation. Expert in establishing and managing internationally certified Quality Management Systems aligned with ISO 22000, FSSC 22000, BRCGS, HACCP, and GMP standards.</p>
+                <p>Proven track record leading audit readiness, developing high-performing QA teams, improving product safety performance, and driving continuous improvement initiatives within FMCG and export-oriented manufacturing environments.</p>
+                <p>Seeking international QA Manager or Food Safety leadership roles.</p>
+
+                <h2>Professional Experience</h2>
+                <h3>Naratha Agro Industries Pvt Ltd — Assistant Manager Quality Assurance</h3>
+                <p><em>Jul 2024 – Present</em></p>
+                <ul>
+                    <li>Lead organization-wide Quality Management System implementation aligned with international certification standards</li>
+                    <li>Manage internal audit programs and external certification audits</li>
+                    <li>Reduced quality deviations through CAPA implementation and risk-based monitoring</li>
+                    <li>Partner with production, procurement, and R&amp;D teams to embed quality into operations</li>
+                    <li>Develop workforce capability through structured QA training programs</li>
+                    <li>Strengthen supplier quality assurance and vendor compliance systems</li>
+                </ul>
+
+                <h3>Pelwatte Dairy Industries Ltd — QA Team Leader (Quality Systems &amp; Microbiology)</h3>
+                <p><em>Feb 2023 – Jul 2024</em></p>
+                <ul>
+                    <li>Led microbiology laboratory operations ensuring compliance with food safety regulations</li>
+                    <li>Managed documentation control and QMS compliance across departments</li>
+                    <li>Trained and qualified internal auditors supporting certification success</li>
+                    <li>Implemented corrective action systems improving process reliability</li>
+                    <li>Supported continuous improvement initiatives reducing non-conformances</li>
+                </ul>
+
+                <h3>Rathna Producers &amp; Cinnamon Exporters Pvt Ltd — Quality &amp; R&amp;D Executive (Department Head)</h3>
+                <p><em>Oct 2020 – Jan 2023</em></p>
+                <ul>
+                    <li>Headed Quality Assurance and R&amp;D functions within export-focused manufacturing</li>
+                    <li>Successfully managed EU Organic, USDA NOP, JAS, Kosher and Fairtrade audits</li>
+                    <li>Established microbiology, analytical and instrumentation laboratories from setup stage</li>
+                    <li>Led recruitment, training and performance management of QA personnel</li>
+                    <li>Directed product testing programs using GC, GCMS, HPLC and spectroscopy methods</li>
+                    <li>Defined company-wide quality standards supporting international market access</li>
+                </ul>
+
+                <h3>Green Finger Emart Pvt Ltd — Quality Manager</h3>
+                <p><em>Dec 2019 – Oct 2020</em></p>
+                <ul>
+                    <li>Led food safety team and company quality strategy</li>
+                    <li>Prepared organization for RBI and NSF compliance audits</li>
+                    <li>Improved manufacturing compliance with international quality standards</li>
+                    <li>Implemented structured performance monitoring systems for production teams</li>
+                </ul>
+
+                <h3>Reviva Teas Pvt Ltd — Product Development Executive</h3>
+                <p><em>Jun 2018 – Nov 2019</em></p>
+                <ul>
+                    <li>Served as Food Safety Team Leader for ISO 22000, GMP and HACCP systems</li>
+                    <li>Developed Ready-To-Drink beverage products from concept to commercialization</li>
+                    <li>Improved operational efficiency through production supervision and training</li>
+                </ul>
+
+                <h3>Ultrakil Pest Management Co Pvt Ltd — Pest Management Officer</h3>
+                <p><em>Aug 2016 – Feb 2017</em></p>
+                <ul>
+                    <li>Ensured service quality compliance and customer satisfaction standards</li>
+                    <li>Delivered technician training improving operational performance</li>
+                    <li>Reduced chemical waste through process standardization</li>
+                </ul>
+
+                <h2>Education</h2>
+                <p><strong>Bachelor of Science (Special) in Plant Biotechnology</strong><br />
+                University of Sri Jayewardenepura, Sri Lanka<br />
+                Second Class Upper Division | GPA 3.6/4.0 | 2016</p>
+                <p><strong>MSc in Energy for Circular Economy (In Progress)</strong><br />
+                Joint Program — Open University Sri Lanka | University of Moratuwa | University of Peradeniya | University of Ruhuna</p>
+
+                <h2>Technical Expertise</h2>
+                <p>Quality Documentation Systems | Audit Management | Laboratory Operations | Data Analysis | Continuous Improvement | Risk Assessment | Food Safety Compliance</p>
+            </section>
+        </div>
+    </div>
+
+    <script>
+
+        // toggle dark/light theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const btn = document.getElementById('theme-toggle');
+            btn.addEventListener('click', () => {
+                document.body.classList.toggle('dark');
+            });
+        });
+
+        // generate PDF from current CV markup (as shown on web view)
+        async function downloadPDF() {
+            const previousTitle = document.title;
+            document.title = 'SAJINDU PASAN ARAVINDA - CV';
+            window.addEventListener('afterprint', () => {
+                document.title = previousTitle;
+            }, { once: true });
+
+            alert('In the print dialog, turn OFF "Headers and footers" to remove file path, date, and time.');
+            window.print();
+        }
+
+        // generate Word document using HTML content
+        function downloadWord() {
+            const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' "+
+                "xmlns:w='urn:schemas-microsoft-com:office:word' "+
+                "xmlns='http://www.w3.org/TR/REC-html40'>"+
+                "<head><meta charset='utf-8'><title>CV</title></head><body>";
+            const footer = "</body></html>";
+            const sourceHTML = document.getElementById('creative-cv').outerHTML;
+            const source = header + sourceHTML + footer;
+            const blob = new Blob(['\ufeff', source], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const downloadLink = document.createElement("a");
+            document.body.appendChild(downloadLink);
+            downloadLink.href = url;
+            downloadLink.download = 'resume.doc';
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+        }
+    </script>
+</body>
+</html>
